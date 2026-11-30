@@ -1,0 +1,75 @@
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  background-color: #f3f4f6;
+  font-family: system-ui, -apple-system, sans-serif;
+  perspective: 600px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.value {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 84px;
+  height: 76px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #3a3a3c 0%, #242426 50%, #1c1c1e 51%, #2c2c2e 100%);
+  color: #ffffff;
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+  transform-style: preserve-3d;
+}
+
+.value::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.45);
+  transform: translateY(-50%);
+}
+
+.value.is-flipping {
+  animation: flipCard 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes flipCard {
+  0% {
+    transform: rotateX(0deg);
+  }
+  45% {
+    transform: rotateX(-75deg);
+    filter: brightness(0.82);
+  }
+  50% {
+    transform: rotateX(75deg);
+    filter: brightness(0.85);
+  }
+  100% {
+    transform: rotateX(0deg);
+    filter: brightness(1);
+  }
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #8e8e93;
+}
